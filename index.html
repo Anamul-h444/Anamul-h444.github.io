@@ -18,197 +18,295 @@
    IDEA: a product showroom — every project opens like a device on a display stand.
    PICTURE: laptop + phone stack in the hero; per-project galleries in real device frames.
    COLOUR and TYPE: deep forest night, warm gold accent, mint "live" signal; Manrope + Hind Siliguri.
-   LAYOUT: hero, proof strip, four case studies with galleries, engine room (calculations), documents, services, process, about, contact. */
+   LAYOUT: 8px grid, 12-col container 1200px, one card anatomy everywhere, breakpoints 1100/900/640. */
 :root{color-scheme:dark;
---bg:light-dark(#f5f3ec,#0a1210);--bg2:light-dark(#ebe8dd,#0e1916);--card:light-dark(#ffffff,#121f1b);--card2:light-dark(#f8f6f0,#16251f);
---line:light-dark(#dcd7c8,#1f332d);--ink:light-dark(#0f1f1a,#e8efea);--mute:light-dark(#4d5f58,#9db0a8);
---gold:light-dark(#9a6b12,#e3b95b);--mint:light-dark(#137a50,#5fd6a2);--goldbg:light-dark(#f4e6c4,#2a2414);
---sh:light-dark(0 18px 40px -22px #3b331c55,0 24px 50px -24px #000c);--dev:#0b0f0e}
+--bg:light-dark(#f5f3ec,#0a1210);--bg2:light-dark(#ece9df,#0d1815);--card:light-dark(#ffffff,#111d19);--card2:light-dark(#f7f5ef,#0f1a17);
+--line:light-dark(#dedacd,#1d302a);--line2:light-dark(#cfc9b8,#284239);--ink:light-dark(#0f1f1a,#eaf1ec);--mute:light-dark(#53655d,#9aada5);
+--gold:light-dark(#94660f,#e3b95b);--mint:light-dark(#137a50,#5fd6a2);--goldbg:light-dark(#f4e6c4,#262012);
+--sh:light-dark(0 20px 40px -24px #3b331c40,0 24px 48px -28px #000d);--dev:#0b0f0e;
+--s1:8px;--s2:16px;--s3:24px;--s4:32px;--s5:48px;--s6:64px;
+--r1:10px;--r2:14px;--r3:20px;--r4:28px;
+--t-xs:13px;--t-s:14.5px;--t-b:16.5px;--t-l:18px;--t-h4:19px;--t-h3:clamp(22px,2.2vw,28px);--t-h2:clamp(28px,3.4vw,42px);--t-h1:clamp(34px,4.6vw,56px);
+--pad:clamp(16px,4vw,40px)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Manrope,"Hind Siliguri",system-ui,sans-serif;overflow-x:clip}
+html{scroll-behavior:smooth;scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--t-b)/1.6 Manrope,"Hind Siliguri",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 [lang=bn] body{font-family:"Hind Siliguri",Manrope,system-ui,sans-serif;font-size:17px}
 [lang=en] .bn,[lang=bn] .en{display:none!important}
-a{color:inherit}img{max-width:100%;display:block}
+a{color:inherit}img{max-width:100%;display:block}button{font:inherit;color:inherit}
 .wrap{max-width:1200px;margin:0 auto}
-.band{padding:clamp(52px,7vw,100px) max(5vw,16px)}
-h1,h2,h3{margin:0;line-height:1.08;text-wrap:balance;letter-spacing:-.02em}
-h1{font-size:clamp(36px,5.2vw,58px);font-weight:800}
-h2{font-size:clamp(30px,3.6vw,44px);font-weight:800}
-h3{font-size:22px;font-weight:800;line-height:1.2}
-[lang=bn] h1,[lang=bn] h2,[lang=bn] h3{letter-spacing:0;line-height:1.28}
+.band{padding:clamp(56px,8vw,104px) var(--pad)}
+h1,h2,h3,h4{margin:0;text-wrap:balance;letter-spacing:-.02em;font-weight:800}
+h1{font-size:var(--t-h1);line-height:1.06}
+h2{font-size:var(--t-h2);line-height:1.12}
+h3{font-size:var(--t-h3);line-height:1.2}
+h4{font-size:var(--t-h4);line-height:1.3;letter-spacing:-.01em}
+[lang=bn] h1,[lang=bn] h2,[lang=bn] h3,[lang=bn] h4{letter-spacing:0;line-height:1.3}
 p{margin:0}.mute{color:var(--mute)}
-.kick{color:var(--gold);font-weight:700;font-size:15px;margin-bottom:12px}
-.lead{font-size:clamp(17px,1.6vw,19px);color:var(--mute);max-width:60ch;margin-top:18px}
-nav{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;gap:18px;padding:12px max(5vw,16px);flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none;font-size:17px}
-.mono{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:var(--gold);color:var(--bg);font-weight:800}
-.links{display:flex;gap:2px;margin-left:auto;flex-wrap:wrap}
-.links a{text-decoration:none;color:var(--mute);font-weight:600;font-size:15px;padding:10px 11px;border-radius:10px}
+.kick{display:inline-flex;align-items:center;gap:10px;color:var(--gold);font-weight:700;font-size:var(--t-s);margin-bottom:var(--s2)}
+.kick::before{content:"";width:22px;height:2px;border-radius:2px;background:currentColor}
+.lead{font-size:clamp(16.5px,1.5vw,18.5px);line-height:1.65;color:var(--mute);max-width:58ch;margin-top:var(--s3)}
+.intro{color:var(--mute);max-width:46ch;font-size:var(--t-b)}
+.note{font-size:var(--t-xs);color:var(--mute);line-height:1.5}
+/* section head */
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);gap:var(--s2) var(--s5);align-items:end;margin-bottom:var(--s5)}
+/* nav */
+nav{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:var(--s2);padding:12px var(--pad);max-width:calc(1200px + 2*var(--pad))}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none;font-size:17px;white-space:nowrap}
+.mono{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:var(--gold);color:light-dark(#fff,#14110a);font-weight:800;font-size:15px}
+.links{display:flex;gap:2px;margin-left:auto}
+.links a{text-decoration:none;color:var(--mute);font-weight:600;font-size:15px;padding:10px 12px;border-radius:var(--r1);transition:color .2s,background .2s}
 .links a:hover{color:var(--ink);background:var(--bg2)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:0 22px;border-radius:14px;text-decoration:none;border:1px solid transparent;cursor:pointer;font:inherit;font-weight:700;transition:transform .2s,background .2s,border-color .2s;color:inherit}
+.only-m{display:none}
+.menu{display:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:pointer;place-items:center}
+.menu svg{width:20px;height:20px}
+.lang{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:700;cursor:pointer;font-size:15px;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:var(--r2);text-decoration:none;border:1px solid transparent;cursor:pointer;font-weight:700;font-size:15.5px;line-height:1.2;white-space:nowrap;transition:transform .2s,background .2s,border-color .2s,box-shadow .2s}
 .btn:hover{transform:translateY(-2px)}
-.btn.pri{background:var(--gold);color:light-dark(#fff,#14110a)}
-.btn.sec{border-color:var(--line);background:var(--card)}
+.btn.pri{background:var(--gold);color:light-dark(#fff,#14110a);box-shadow:0 10px 24px -12px color-mix(in srgb,var(--gold) 70%,transparent)}
+.btn.sec{border-color:var(--line2);background:var(--card)}
 .btn.sec:hover{border-color:var(--gold)}
-.btn svg{width:19px;height:19px;flex:none}
-.lang{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.btn svg{width:18px;height:18px;flex:none}
+.acts{display:flex;gap:var(--s1);flex-wrap:wrap}
+.acts .btn{min-height:44px;padding:0 18px;font-size:15px}
 :focus-visible{outline:3px solid var(--mint);outline-offset:3px}
-.dot{width:9px;height:9px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 0 var(--mint);animation:pulse 2s infinite;display:inline-block;flex:none}
-@keyframes pulse{70%{box-shadow:0 0 0 9px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 0 var(--mint);animation:pulse 2s infinite;display:inline-block;flex:none}
+@keyframes pulse{70%{box-shadow:0 0 0 8px transparent}100%{box-shadow:0 0 0 0 transparent}}
 /* device frames */
-.browser{border-radius:14px;background:var(--dev);border:1px solid #ffffff1a;box-shadow:0 30px 70px -30px #000,0 0 0 1px #00000040;overflow:hidden}
-.bbar{display:flex;align-items:center;gap:7px;padding:9px 12px;background:#141a18;border-bottom:1px solid #ffffff12}
-.bbar i{width:10px;height:10px;border-radius:50%;background:#ff5f57}.bbar i:nth-child(2){background:#febc2e}.bbar i:nth-child(3){background:#28c840}
+.browser{border-radius:var(--r2);background:var(--dev);border:1px solid #ffffff1a;box-shadow:0 32px 64px -32px #000,0 0 0 1px #00000040;overflow:hidden}
+.bbar{display:flex;align-items:center;gap:7px;padding:10px 12px;background:#141a18;border-bottom:1px solid #ffffff12}
+.bbar i{width:10px;height:10px;border-radius:50%;background:#ff5f57;flex:none}.bbar i:nth-child(2){background:#febc2e}.bbar i:nth-child(3){background:#28c840}
 .bbar span{flex:1;margin-left:10px;height:24px;border-radius:7px;background:#0b0f0e;color:#8fa39b;font-size:12px;display:flex;align-items:center;padding:0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .screen{position:relative;aspect-ratio:16/10;background:#0b0f0e;overflow:hidden}
-.screen img{width:100%;height:100%;object-fit:cover;object-position:top;transition:opacity .35s}
-.phone{border-radius:34px;padding:9px;background:linear-gradient(145deg,#2a312e,#0c0f0e);box-shadow:0 30px 60px -25px #000,inset 0 0 0 1px #ffffff22;width:100%}
-.phone .pscr{border-radius:26px;overflow:hidden;aspect-ratio:720/1558;background:#000;position:relative}
-.phone .pscr img{width:100%;height:100%;object-fit:cover;object-position:top;transition:opacity .35s}
+.screen img{width:100%;height:100%;object-fit:cover;object-position:top;transition:opacity .3s}
+.phone{border-radius:32px;padding:8px;background:linear-gradient(145deg,#2c3430,#0c0f0e);box-shadow:0 28px 56px -26px #000,inset 0 0 0 1px #ffffff24;width:100%}
+.phone .pscr{border-radius:25px;overflow:hidden;aspect-ratio:720/1558;background:#000}
+.phone .pscr img{width:100%;height:100%;object-fit:cover;object-position:top;transition:opacity .3s}
 /* hero */
-.hero{background:radial-gradient(900px 500px at 85% 10%,color-mix(in srgb,var(--gold) 15%,transparent),transparent 60%),radial-gradient(700px 500px at 0% 100%,color-mix(in srgb,var(--mint) 10%,transparent),transparent 60%)}
-.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,5vw,64px);align-items:center}
-.avail{display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:14px;margin-bottom:22px}
+.hero{padding-top:clamp(40px,6vw,88px);background:radial-gradient(900px 520px at 88% 0%,color-mix(in srgb,var(--gold) 14%,transparent),transparent 62%),radial-gradient(700px 500px at 0% 100%,color-mix(in srgb,var(--mint) 9%,transparent),transparent 60%)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.04fr);gap:clamp(40px,5vw,72px);align-items:center}
+.avail{display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:var(--t-s);margin-bottom:var(--s3)}
+.hero .kick{display:flex}
 .hero h1 em{font-style:normal;color:var(--gold)}
-.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
-.proof{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:38px;max-width:600px}
-.proof div{border-left:2px solid var(--line);padding-left:14px}
-.proof b{display:block;font-size:clamp(24px,2.8vw,32px);font-weight:800;line-height:1.1;white-space:nowrap}
-.proof span{font-size:14px;color:var(--mute)}
-.stage{position:relative;padding:0 0 60px 0}
-.stage .browser{transform:perspective(1600px) rotateY(-8deg) rotateX(3deg);transform-origin:left center}
-.stage .phone{position:absolute;width:30%;right:-2%;bottom:0;transform:rotate(4deg)}
-.me{position:absolute;left:-4%;bottom:6px;display:flex;align-items:center;gap:10px;padding:8px 14px 8px 8px;border-radius:99px;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh);font-weight:700;font-size:14px;animation:float 6s ease-in-out infinite}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:var(--s4)}
+.proof{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:var(--s5);border:1px solid var(--line);border-radius:var(--r3);background:color-mix(in srgb,var(--card) 70%,transparent);max-width:560px}
+.proof div{padding:var(--s2) var(--s3) var(--s2) var(--s3)}
+.proof div+div{border-left:1px solid var(--line)}
+.proof b{display:block;font-size:clamp(22px,2.4vw,30px);font-weight:800;line-height:1.15;white-space:nowrap;letter-spacing:-.02em}
+.proof b .en,.proof b .bn{font-size:15px;font-weight:700;color:var(--mute);margin-left:2px}
+.proof div>span{font-size:var(--t-xs);color:var(--mute);line-height:1.45;display:block;margin-top:4px}
+.hero .note{margin-top:var(--s2)}
+.stage{position:relative;padding:0 6% 56px 0}
+.stage .browser{transform:perspective(1600px) rotateY(-7deg) rotateX(2deg);transform-origin:left center}
+.stage .phone{position:absolute;width:29%;right:0;bottom:0;transform:rotate(4deg)}
+.me{position:absolute;left:-2%;bottom:8px;display:flex;align-items:center;gap:10px;padding:8px 16px 8px 8px;border-radius:99px;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh);font-weight:700;font-size:14px;line-height:1.3;animation:float 6s ease-in-out infinite}
 .me img{width:42px;height:42px;border-radius:50%;object-fit:cover;object-position:50% 15%}
 .me small{display:block;color:var(--mute);font-weight:500;font-size:12.5px}
 @keyframes float{50%{transform:translateY(-8px)}}
-.strip{border-block:1px solid var(--line);background:var(--bg2);padding:18px max(5vw,16px)}
-.strip .wrap{display:flex;gap:10px 28px;flex-wrap:wrap;justify-content:center;font-weight:700;color:var(--mute);font-size:15px}
+.strip{border-block:1px solid var(--line);background:var(--bg2);padding:20px var(--pad)}
+.strip .wrap{display:flex;gap:12px 32px;flex-wrap:wrap;justify-content:center;font-weight:700;color:var(--mute);font-size:15px}
 /* case studies */
-.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:44px}
-.case{border:1px solid var(--line);border-radius:30px;background:var(--card);margin-bottom:36px;box-shadow:var(--sh);overflow:hidden}
-.cinfo{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,4vw,52px);padding:clamp(22px,3.4vw,42px)}
-.tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;padding:6px 12px;border-radius:99px;background:var(--bg2);border:1px solid var(--line)}
+.case{border:1px solid var(--line);border-radius:var(--r4);background:var(--card);margin-bottom:var(--s4);box-shadow:var(--sh);overflow:hidden}
+.case:last-child{margin-bottom:0}
+.cinfo{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--s4) var(--s5);padding:clamp(24px,3.6vw,44px);align-items:start}
+.mstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:var(--r2);background:var(--card2)}
+.mstats div{padding:14px 18px}.mstats div+div{border-left:1px solid var(--line)}
+@media(max-width:640px){.mstats div{padding:12px}.mstats b{font-size:17px}}
+.mstats b{display:block;font-size:20px;font-weight:800;line-height:1.2;letter-spacing:-.01em}.mstats span{display:block;font-size:var(--t-xs);color:var(--mute);line-height:1.4;margin-top:4px}
+.cmain{display:flex;flex-direction:column;gap:var(--s3)}
+.cmain .acts{margin-top:var(--s1)}
+.tags{display:flex;gap:var(--s1);flex-wrap:wrap}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:var(--t-xs);font-weight:700;padding:6px 12px;border-radius:99px;background:var(--bg2);border:1px solid var(--line);line-height:1.3}
 .tag.live{color:var(--mint)}.tag.dev{color:var(--gold)}
-.tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-.ctitle{display:flex;align-items:center;gap:14px}
+.ctitle{display:flex;align-items:center;gap:var(--s2)}
 .ctitle img,.ctitle svg{width:52px;height:52px;border-radius:14px;flex:none}
-.case h3{font-size:clamp(24px,2.6vw,32px)}
-.case p.d{color:var(--mute);margin-top:14px}
-.facts{list-style:none;padding:0;margin:0;display:grid;gap:10px;align-content:start}
-.facts li{display:flex;gap:10px;align-items:flex-start}
-.facts li::before{content:"";flex:none;width:18px;height:18px;margin-top:4px;border-radius:6px;background:var(--goldbg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23c9982f' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/13px no-repeat}
-.result{margin-top:20px;display:flex;gap:16px;align-items:center;padding:14px 18px;border-radius:16px;background:var(--goldbg)}
-.result b{flex:none;font-size:28px;font-weight:800;color:var(--gold);white-space:nowrap}
-.result span{font-size:14.5px}
-.tech{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
-.tech span{font-size:13px;font-weight:600;padding:5px 10px;border-radius:8px;border:1px solid var(--line);color:var(--mute)}
-.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
-.acts .btn{min-height:44px;padding:0 16px;font-size:15px}
+.case p.d{color:var(--mute);max-width:62ch}
+.panel{background:var(--card2);border:1px solid var(--line);border-radius:var(--r3);padding:var(--s3)}
+.lbl{font-size:var(--t-xs);font-weight:700;color:var(--mute);margin-bottom:12px}
+.lbl:not(:first-child){margin-top:var(--s3);padding-top:var(--s3);border-top:1px solid var(--line)}
+.facts{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.facts li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:12px;font-size:15px;line-height:1.5}
+.facts li::before{content:"";width:20px;height:20px;margin-top:1px;border-radius:6px;background:var(--goldbg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23c9982f' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/13px no-repeat}
+.result{display:flex;gap:var(--s2);align-items:center;padding:var(--s2) 20px;border-radius:var(--r2);background:var(--goldbg);border:1px solid color-mix(in srgb,var(--gold) 25%,transparent)}
+.result b{flex:none;font-size:30px;font-weight:800;color:var(--gold);white-space:nowrap;letter-spacing:-.02em}
+.result span{font-size:var(--t-s);line-height:1.5}
+.tech{display:flex;flex-wrap:wrap;gap:8px}
+.tech span{font-size:var(--t-xs);font-weight:600;padding:5px 10px;border-radius:8px;border:1px solid var(--line2);color:var(--ink);background:var(--card);white-space:nowrap}
 /* gallery */
-.gal{background:var(--card2);border-top:1px solid var(--line);padding:clamp(18px,3vw,36px)}
-.gview{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:28px;align-items:end}
+.gal{background:var(--card2);border-top:1px solid var(--line);padding:clamp(20px,3.2vw,40px)}
+.gview{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:var(--s4);align-items:end}
 .gview.nophone{grid-template-columns:minmax(0,1fr)}
-.gview .browser{cursor:zoom-in}
-.gview .phone{cursor:zoom-in}
-.gcap{margin-top:14px;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
-.gcap p{font-weight:700}.gcap small{color:var(--mute);font-size:13.5px}
-.thumbs{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:16px 2px 6px;scrollbar-width:thin}
-.thumbs button{flex:none;scroll-snap-align:start;width:132px;padding:0;border:2px solid transparent;border-radius:12px;background:var(--bg2);cursor:pointer;overflow:hidden;color:var(--ink);font:inherit;text-align:left;transition:border-color .2s,transform .2s}
-.thumbs button:hover{transform:translateY(-2px)}
+.gview .browser,.gview .phone{cursor:zoom-in}
+.gcap{margin-top:var(--s2);display:flex;justify-content:space-between;gap:var(--s2);align-items:baseline;flex-wrap:wrap;min-height:28px}
+.gcap p{font-weight:700;font-size:16px}.gcap small{color:var(--mute);font-size:var(--t-xs)}
+.thumbs{display:grid;grid-auto-flow:column;grid-auto-columns:144px;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:var(--s3) 2px 6px;scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
+.thumbs button{scroll-snap-align:start;padding:0;border:2px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer;overflow:hidden;text-align:left;transition:border-color .2s,transform .2s}
+.thumbs button:hover{transform:translateY(-2px);border-color:var(--line2)}
 .thumbs button[aria-pressed=true]{border-color:var(--gold)}
-.thumbs img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
-.thumbs button span{display:block;font-size:12px;font-weight:600;padding:6px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.prow{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 18px}
-.prow figure{flex:0 0 clamp(200px,22vw,250px);margin:0;scroll-snap-align:start}
-.prow figcaption{margin-top:12px;font-size:14px;font-weight:700;text-align:center}
-.prow figcaption small{display:block;font-weight:500;color:var(--mute);font-size:12.5px}
-.prow .phone{cursor:zoom-in}
-.scrollhint{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;color:var(--mute);font-size:14px}
-.arrows{display:flex;gap:8px}
-.arrows button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.thumbs img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;background:#0b0f0e}
+.thumbs button span{display:block;font-size:12px;font-weight:600;line-height:1.35;padding:8px 10px;height:calc(2*1.35em + 16px);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.scrollhint{display:flex;justify-content:space-between;align-items:center;gap:var(--s2);margin-bottom:var(--s3);color:var(--mute);font-size:var(--t-s)}
+.arrows{display:flex;gap:var(--s1)}
+.arrows button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line2);background:var(--card);cursor:pointer;display:grid;place-items:center;transition:border-color .2s}
+.arrows button:hover{border-color:var(--gold)}
 .arrows svg{width:18px;height:18px}
-.note{font-size:13.5px;color:var(--mute)}
+.prow{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(184px,19vw,224px);gap:var(--s3);overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px var(--s2);scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
+.prow figure{margin:0;scroll-snap-align:start;cursor:zoom-in}
+.prow figure:hover .phone{transform:translateY(-4px)}
+.prow .phone{transition:transform .3s}
+.prow figcaption{margin-top:14px;font-size:14px;font-weight:700;text-align:center;line-height:1.4;min-height:2.8em}
 /* engine room */
-.engine{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(28px,5vw,64px);align-items:center}
-.eng-phones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.eng-phones .phone:nth-child(2){margin-top:60px}
-.rules{display:grid;gap:12px;margin-top:26px}
-.rule{display:flex;gap:14px;padding:16px 18px;border-radius:16px;border:1px solid var(--line);background:var(--card)}
-.rule b{display:block}.rule span{color:var(--mute);font-size:15px}
-.rule i{flex:none;width:36px;height:36px;border-radius:10px;background:var(--goldbg);color:var(--gold);display:grid;place-items:center;font-style:normal;font-weight:800}
-.formula{margin-top:22px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:12px;padding:14px 16px;color:var(--ink);overflow-x:auto}
+.engine{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(40px,6vw,80px);align-items:center}
+.eng-phones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3);max-width:460px;margin-inline:auto;width:100%}
+.eng-phones .phone{cursor:zoom-in;transition:transform .3s}
+.eng-phones .phone:hover{transform:translateY(-4px)}
+.eng-phones .phone:nth-child(2){margin-top:var(--s6)}
+.formula{margin-top:var(--s3);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;line-height:1.6;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:12px;padding:14px 18px}
+[lang=bn] .formula{font-family:"Hind Siliguri",ui-monospace,monospace;font-size:15.5px}
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s2);margin-top:var(--s3)}
+.rule{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;padding:var(--s3) 20px;border-radius:var(--r3);border:1px solid var(--line);background:var(--card)}
+.rule b{display:block;font-size:15.5px;line-height:1.35;margin-bottom:6px}.rule span{color:var(--mute);font-size:14.5px;line-height:1.55}
+.rule i{width:40px;height:40px;border-radius:12px;background:var(--goldbg);color:var(--gold);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:17px}
 /* documents */
-.docs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-.doc{border:1px solid var(--line);border-radius:22px;background:var(--card);padding:26px 22px 22px;overflow:hidden;display:flex;flex-direction:column}
-.paper{border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 18px 40px -20px #000;aspect-ratio:1/1.32;position:relative;cursor:zoom-in}
-.paper img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform 4s ease}
-.paper:hover img{transform:translateY(-4%)}
+.docs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3)}
+.doc{border:1px solid var(--line);border-radius:var(--r4);background:var(--card);overflow:hidden;display:flex;flex-direction:column;transition:transform .3s,border-color .3s}
+.doc:hover{transform:translateY(-4px);border-color:var(--line2)}
+.prev{background:var(--card2);border-bottom:1px solid var(--line);aspect-ratio:4/3.4;display:grid;place-items:center;padding:28px 32px 0;overflow:hidden}
+.paper{width:78%;height:100%;border-radius:8px 8px 0 0;overflow:hidden;background:#fff;box-shadow:0 18px 40px -18px #000c;position:relative;cursor:zoom-in;align-self:end}
+.paper img{width:100%;height:auto;min-height:100%;object-fit:cover;object-position:top;transition:transform 4s ease}
+.doc:hover .paper:not(.stack):not(.card-v) img{transform:translateY(-12%)}
 .paper.stack{overflow:visible;background:transparent;box-shadow:none}
-.paper.stack img{position:absolute;inset:0;border-radius:10px;box-shadow:0 18px 40px -20px #000;background:#fff;transition:transform .4s}
-.paper.stack img:nth-child(1){transform:rotate(-4deg) translate(-3%,2%)}
-.paper.stack img:nth-child(2){transform:rotate(3deg) translate(3%,1%)}
-.paper.stack:hover img:nth-child(1){transform:rotate(-6deg) translate(-6%,2%)}
-.paper.stack:hover img:nth-child(2){transform:rotate(5deg) translate(6%,1%)}
-.doc h3{font-size:19px;margin-top:22px}
-.doc p{color:var(--mute);font-size:15px;margin-top:8px;flex:1}
-.doc .acts{margin-top:16px}
-/* services etc */
+.paper.stack img{position:absolute;inset:0;height:100%;border-radius:8px 8px 0 0;box-shadow:0 18px 40px -18px #000c;background:#fff;transition:transform .4s}
+.paper.stack img:nth-child(1){transform:rotate(-4deg) translate(-5%,3%)}
+.paper.stack img:nth-child(2){transform:rotate(3deg) translate(5%,2%)}
+.doc:hover .paper.stack img:nth-child(1){transform:rotate(-6deg) translate(-9%,3%)}
+.doc:hover .paper.stack img:nth-child(2){transform:rotate(5deg) translate(9%,2%)}
+.paper.card-v{width:100%;height:auto;align-self:center;background:transparent;box-shadow:none;border-radius:0;margin-bottom:28px;overflow:visible}
+.paper.card-v img{border-radius:12px;box-shadow:0 20px 40px -16px #000c;min-height:0}
+.dbody{padding:var(--s3);display:flex;flex-direction:column;flex:1}
+.doc h4{margin:0}
+.doc p{color:var(--mute);font-size:15px;line-height:1.55;margin-top:var(--s1);flex:1}
+.doc .acts{margin-top:var(--s3)}
+.docnote{margin-top:var(--s3);text-align:center}
+/* services */
 .alt{background:var(--bg2);border-block:1px solid var(--line)}
-.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.s{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;transition:transform .25s,border-color .25s}
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3)}
+.s{background:var(--card);border:1px solid var(--line);border-radius:var(--r3);padding:var(--s4) 28px;transition:transform .25s,border-color .25s}
 .s:hover{transform:translateY(-4px);border-color:var(--gold)}
-.s svg{width:44px;height:44px;padding:10px;border-radius:12px;background:var(--goldbg);color:var(--gold);margin-bottom:16px}
-.s h3{font-size:19px}.s p{color:var(--mute);margin-top:8px;font-size:15.5px}
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
-.st{position:relative;padding-top:58px}
-.st::before{content:"";position:absolute;top:22px;left:0;right:-18px;height:2px;background:linear-gradient(90deg,var(--gold),var(--line))}
-.st:last-child::before{right:0}
-.st i{position:absolute;top:8px;left:0;width:30px;height:30px;border-radius:50%;background:var(--bg);border:2px solid var(--gold);display:grid;place-items:center}
-.st i::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--gold)}
-.st h3{font-size:19px}.st p{color:var(--mute);margin-top:8px;font-size:15.5px}
-.about{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:clamp(28px,5vw,64px);align-items:center}
-.portrait{border-radius:28px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--sh);aspect-ratio:4/5;background:linear-gradient(160deg,var(--goldbg),var(--bg2));max-width:400px}
+.s svg{width:48px;height:48px;padding:12px;border-radius:14px;background:var(--goldbg);color:var(--gold);margin-bottom:var(--s3)}
+.s p{color:var(--mute);margin-top:var(--s1);font-size:15px;line-height:1.6}
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s3)}
+.st{position:relative;padding-top:56px}
+.st::before{content:"";position:absolute;top:15px;left:32px;right:calc(-1*var(--s3));height:2px;background:linear-gradient(90deg,var(--gold),var(--line))}
+.st:last-child::before{display:none}
+.st i{position:absolute;top:0;left:0;width:32px;height:32px;border-radius:50%;background:var(--bg);border:2px solid var(--gold);display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:800;color:var(--gold)}
+.st p{color:var(--mute);margin-top:var(--s1);font-size:15px;line-height:1.6;max-width:32ch}
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(40px,6vw,80px);align-items:start}
+.about .portrait{position:sticky;top:104px}
+.portrait{border-radius:var(--r4);overflow:hidden;border:1px solid var(--line);box-shadow:var(--sh);aspect-ratio:4/5;background:linear-gradient(160deg,var(--goldbg),var(--bg2));width:100%;max-width:400px;margin-inline:auto}
 .portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
-.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:26px}
-.why div{padding:16px;border-radius:16px;border:1px solid var(--line);background:var(--card)}
-.why b{display:block;font-size:15.5px}.why span{color:var(--mute);font-size:14.5px}
-.why svg{width:24px;height:24px;color:var(--mint);margin-bottom:8px}
-.skills{display:grid;gap:16px;margin-top:28px}
-.sk{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.sk h4{margin:0;font-size:14px;color:var(--gold);width:118px}
-.sk span{padding:7px 12px;border-radius:10px;background:var(--card);border:1px solid var(--line);font-weight:600;font-size:14px}
-.contact{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);padding:clamp(26px,4vw,52px);border-radius:32px;background:linear-gradient(140deg,var(--card),var(--bg2));border:1px solid var(--line);box-shadow:var(--sh)}
-.cl{display:grid;gap:12px;margin-top:28px}
-.cl a{display:flex;gap:14px;align-items:center;text-decoration:none;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--bg)}
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:var(--s4)}
+.why div{padding:var(--s2) 18px 18px;border-radius:var(--r2);border:1px solid var(--line);background:var(--card)}
+.why b{display:block;font-size:15px;line-height:1.35}.why span{color:var(--mute);font-size:var(--t-xs);line-height:1.5;display:block;margin-top:4px}
+.why svg{width:22px;height:22px;color:var(--mint);margin-bottom:10px}
+.skills{display:grid;gap:14px;margin-top:var(--s4);padding-top:var(--s4);border-top:1px solid var(--line)}
+.sk{display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px;align-items:start}
+.sk h4{font-size:var(--t-xs);color:var(--gold);padding-top:7px;letter-spacing:0}
+.sk div{display:flex;flex-wrap:wrap;gap:8px}
+.sk span{padding:6px 12px;border-radius:9px;background:var(--card);border:1px solid var(--line);font-weight:600;font-size:13.5px;white-space:nowrap}
+/* contact */
+.contact{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,5vw,64px);padding:clamp(24px,4.4vw,56px);border-radius:32px;background:linear-gradient(140deg,var(--card),var(--card2));border:1px solid var(--line);box-shadow:var(--sh)}
+.cl{display:grid;gap:12px;margin-top:var(--s4)}
+.cl a{display:flex;gap:14px;align-items:center;text-decoration:none;padding:14px 16px;border-radius:var(--r2);border:1px solid var(--line);background:var(--bg);transition:border-color .2s}
 .cl a:hover{border-color:var(--gold)}
 .cl svg{width:22px;height:22px;color:var(--gold);flex:none}
-.cl small{display:block;color:var(--mute);font-size:13px}
-form{display:grid;gap:14px;align-content:start}
-label{display:grid;gap:6px;font-weight:700;font-size:14.5px}
-input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px;width:100%}
-textarea{min-height:120px;resize:vertical}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-footer{padding:34px max(5vw,16px);border-top:1px solid var(--line);color:var(--mute);font-size:14.5px}
+.cl small{display:block;color:var(--mute);font-size:var(--t-xs)}
+.cl b{font-size:15.5px}
+form{display:grid;gap:var(--s2);align-content:start}
+label{display:grid;gap:8px;font-weight:700;font-size:14px}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line2);border-radius:12px;padding:12px 14px;min-height:50px;width:100%;transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 22%,transparent)}
+textarea{min-height:128px;resize:vertical}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s2)}
+form .btn{width:100%}
+footer{padding:var(--s4) var(--pad);border-top:1px solid var(--line);color:var(--mute);font-size:var(--t-s)}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 /* lightbox */
-.lb{position:fixed;inset:0;z-index:100;background:#050807f2;display:none;flex-direction:column;align-items:center;justify-content:center;padding:56px 16px 20px}
-.lb.on{display:flex}
+.lb{position:fixed;inset:0;z-index:100;background:#050807f2;display:none;flex-direction:column;align-items:center;justify-content:center;padding:64px 72px 24px}
+.lb.on{display:flex;animation:fade .2s}
+@keyframes fade{from{opacity:0}}
 .lb img{max-width:min(1300px,100%);max-height:calc(100vh - 150px);object-fit:contain;border-radius:10px;box-shadow:0 30px 80px #000}
-.lb p{color:#dfe8e3;margin-top:14px;font-weight:600;text-align:center}
-.lb small{color:#8fa39b;font-weight:500}
-.lb .x,.lb .pv,.lb .nx{position:absolute;width:48px;height:48px;border-radius:14px;border:1px solid #ffffff2a;background:#ffffff12;color:#fff;cursor:pointer;display:grid;place-items:center;font-size:22px}
-.lb .x{top:12px;right:12px}.lb .pv{left:12px;top:50%}.lb .nx{right:12px;top:50%}
+.lb p{color:#dfe8e3;margin-top:var(--s2);font-weight:600;text-align:center}
+.lb small{color:#8fa39b;font-weight:500;margin-left:8px}
+.lb .x,.lb .pv,.lb .nx{position:absolute;width:48px;height:48px;border-radius:14px;border:1px solid #ffffff2a;background:#ffffff12;color:#fff;cursor:pointer;display:grid;place-items:center;font-size:24px;line-height:1}
+.lb .x{top:14px;right:14px}.lb .pv{left:14px;top:calc(50% - 24px)}.lb .nx{right:14px;top:calc(50% - 24px)}
 .lb .pv svg,.lb .nx svg{width:20px;height:20px}
-.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease}
 .reveal.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
-@media(max-width:1000px){.hgrid,.cinfo,.engine,.about,.contact{grid-template-columns:minmax(0,1fr)}.svc,.docs{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:34px}.st::before{right:0}.gview{grid-template-columns:minmax(0,1fr) 160px}.portrait{max-width:320px}}
-@media(max-width:760px){.links{display:none}.navcta{margin-left:auto}.gview{grid-template-columns:minmax(0,1fr)}.gview .phone{display:none}.why{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.svc,.steps,.two,.docs{grid-template-columns:minmax(0,1fr)}.proof{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.proof div:last-child{grid-column:1/-1}.navcta{display:none}.lang{margin-left:auto}.stage .browser{transform:none}.me{left:0}.thumbs button{width:112px}.eng-phones .phone:nth-child(2){margin-top:30px}.sk h4{width:100%}.lb .pv,.lb .nx{top:auto;bottom:14px}}
+/* Bangla needs ~1.5px more at small sizes */
+[lang=bn] .proof div>span,[lang=bn] .mstats span,[lang=bn] .lbl,[lang=bn] .tag,[lang=bn] .note,[lang=bn] .why span,[lang=bn] .gcap small,[lang=bn] .cl small,[lang=bn] .me small{font-size:14.5px}
+[lang=bn] .kick,[lang=bn] .links a,[lang=bn] .thumbs button span{font-size:15.5px}[lang=bn] .thumbs button span{font-size:13.5px}
+[lang=bn] .facts li,[lang=bn] .rule span,[lang=bn] .s p,[lang=bn] .st p,[lang=bn] .doc p{font-size:16px}
+[lang=bn] .btn{font-size:16px}
+/* ---------- breakpoints ---------- */
+@media(max-width:1100px){
+ .cinfo{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s4)}
+ .gview{grid-template-columns:minmax(0,1fr) 168px;gap:var(--s3)}
+ .rules{grid-template-columns:minmax(0,1fr)}
+ .why{grid-template-columns:minmax(0,1fr)}
+ .why div{display:grid;grid-template-columns:22px minmax(0,1fr);gap:0 12px}.why svg{grid-row:span 2;margin:0}
+}
+@media(max-width:900px){
+ .links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;padding:8px var(--pad) 16px;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 20px 30px -20px #000}
+ .links.open{display:flex;animation:fade .2s}
+ .links a{padding:14px 12px;font-size:16px;border-radius:12px}
+ .only-m{display:block}
+ .menu{display:grid;margin-left:auto}
+ .hgrid,.cinfo,.engine,.about,.contact{grid-template-columns:minmax(0,1fr)}
+ .head{grid-template-columns:minmax(0,1fr);margin-bottom:var(--s4)}
+ .stage{max-width:640px;width:100%;margin-inline:auto}
+ .svc{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .docs{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:var(--s4)}
+ .st:nth-child(2)::before{display:none}
+ .engine .eng-phones{order:2}
+ .rules{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .about .portrait{max-width:320px;margin-inline:0;position:static}
+ .why{grid-template-columns:repeat(3,minmax(0,1fr))}.why div{display:block}.why svg{margin-bottom:10px}
+}
+@media(max-width:640px){
+ :root{--t-b:16px}
+ .navcta{display:none}
+ .lang{padding:0 12px}
+ .proof div{padding:14px 12px}
+ .proof b{font-size:22px}
+ .stage{padding:0 4% 44px 0}
+ .stage .browser{transform:none}
+ .me{left:0;bottom:0;padding:6px 12px 6px 6px;font-size:13px}.me img{width:34px;height:34px}
+ .ctas .btn{flex:1 1 auto}
+ .gview{grid-template-columns:minmax(0,1fr)}
+ .gview .pwrap{display:none}
+ .thumbs{grid-auto-columns:120px}
+ .result{flex-direction:column;align-items:flex-start;gap:4px}
+ .svc,.steps,.two,.docs,.rules,.why{grid-template-columns:minmax(0,1fr)}
+ .st::before{display:none}
+ .st{padding:0 0 0 52px}
+ .st i{top:0}
+ .why div{display:grid}.why svg{margin:0}
+ .sk{grid-template-columns:minmax(0,1fr);gap:8px}.sk h4{padding:0}
+ .eng-phones{max-width:360px}
+ .eng-phones .phone:nth-child(2){margin-top:var(--s5)}
+ .prev{aspect-ratio:4/3.2}
+ .lb{padding:60px 12px 84px}
+ .lb .pv,.lb .nx{top:auto;bottom:16px}.lb .pv{left:calc(50% - 60px)}.lb .nx{right:calc(50% - 60px)}
+ footer .wrap{flex-direction:column}
+}
 </style>
 </head>
 <body>
@@ -224,13 +322,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <nav><div class="wrap">
   <a class="brand" href="#top"><span class="mono">AH</span><span>Anamul Haque</span></a>
-  <div class="links">
+  <div class="links" id="links">
     <a href="#work"><span class="en">Work</span><span class="bn">কাজ</span></a>
     <a href="#engine"><span class="en">Calculations</span><span class="bn">হিসাব</span></a>
     <a href="#docs"><span class="en">PDFs</span><span class="bn">পিডিএফ</span></a>
     <a href="#services"><span class="en">Services</span><span class="bn">সেবা</span></a>
     <a href="#about"><span class="en">About</span><span class="bn">পরিচিতি</span></a>
+    <a href="#contact" class="only-m"><span class="en">Contact</span><span class="bn">যোগাযোগ</span></a>
   </div>
+  <button class="menu" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="links"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
   <button class="lang" id="lang" type="button" aria-label="Switch language"><span class="en">বাংলা</span><span class="bn">English</span></button>
   <a class="btn pri navcta" href="#contact"><span class="en">Hire me</span><span class="bn">কাজ দিন</span></a>
 </div></nav>
@@ -263,12 +363,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <section class="band" id="work"><div class="wrap">
   <div class="head reveal"><div><p class="kick"><span class="en">Selected work</span><span class="bn">বাছাই করা কাজ</span></p><h2><span class="en">Real screens from real products</span><span class="bn">বাস্তব প্রোডাক্টের আসল স্ক্রিন</span></h2></div>
-  <p class="mute" style="max-width:44ch"><span class="en">Click any screen to view it full size. Every project was planned, designed, built and deployed by me.</span><span class="bn">যেকোনো স্ক্রিনে ক্লিক করলে বড় করে দেখা যাবে। প্রতিটি প্রজেক্টের পরিকল্পনা, ডিজাইন, কোডিং ও ডিপ্লয় আমার নিজের হাতে।</span></p></div>
+  <p class="intro"><span class="en">Click any screen to view it full size. Every project was planned, designed, built and deployed by me.</span><span class="bn">যেকোনো স্ক্রিনে ক্লিক করলে বড় করে দেখা যাবে। প্রতিটি প্রজেক্টের পরিকল্পনা, ডিজাইন, কোডিং ও ডিপ্লয় আমার নিজের হাতে।</span></p></div>
 
   <!-- JSI -->
   <article class="case reveal" id="jsi">
     <div class="cinfo">
-      <div>
+      <div class="cmain">
         <div class="tags"><span class="tag live"><span class="dot"></span>Live</span><span class="tag"><span class="en">Public web app · PWA</span><span class="bn">পাবলিক ওয়েব অ্যাপ · PWA</span></span></div>
         <div class="ctitle"><svg viewBox="0 0 52 52"><rect width="52" height="52" rx="14" fill="#1b2a1f"/><path d="M26 11 14 15.5v8.5c0 8 5.2 12.6 12 14.5 6.8-1.9 12-6.5 12-14.5v-8.5Z" fill="none" stroke="#e3b95b" stroke-width="2.4"/><path d="m21 25 3.6 3.6L31.5 21" fill="none" stroke="#e3b95b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><h3><span class="en">JSI 2026 Pay &amp; Pension Calculator</span><span class="bn">জেএসআই ২০২৬ বেতন ও পেনশন ক্যালকুলেটর</span></h3></div>
         <p class="d"><span class="en">A new 54-page pay-scale gazette left thousands of service members unsure of their salary. I turned its rules into a calculator anyone can use on a phone — and launched it within a day of publication.</span><span class="bn">৫৪ পৃষ্ঠার নতুন বেতন গেজেট দেখে হাজারো সদস্য নিজের বেতন বুঝতে পারছিলেন না। গেজেটের নিয়মগুলোকে মোবাইলে সহজে ব্যবহারযোগ্য ক্যালকুলেটরে রূপ দিয়ে প্রকাশের এক দিনের মধ্যে চালু করেছি।</span></p>
@@ -279,7 +379,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
           <a class="btn sec" href="https://anamul-h444.github.io/jsi-2026/stats.html" target="_blank" rel="noopener"><span class="en">Traffic proof</span><span class="bn">ভিউয়ের প্রমাণ</span></a>
         </div>
       </div>
-      <div>
+      <div class="panel">
+        <p class="lbl"><span class="en">Key features</span><span class="bn">মূল ফিচার</span></p>
         <ul class="facts">
           <li><span class="en">Pay in four phases, month-by-month arrears and full pension calculation</span><span class="bn">চার ধাপে বেতন, মাসভিত্তিক বকেয়া ও পূর্ণ পেনশন হিসাব</span></li>
           <li><span class="en">Every number shows its formula and gazette reference</span><span class="bn">প্রতিটি অঙ্কের সাথে সূত্র ও গেজেটের অনুচ্ছেদ</span></li>
@@ -287,7 +388,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
           <li><span class="en">Works offline and installs like an app; zero server cost</span><span class="bn">অফলাইনে চলে, অ্যাপের মতো ইনস্টল হয়; সার্ভার খরচ শূন্য</span></li>
           <li><span class="en">Built-in AI assistant answers questions about the rules</span><span class="bn">নিয়ম নিয়ে প্রশ্নের উত্তর দেয় বিল্ট-ইন এআই সহায়ক</span></li>
         </ul>
-        <div class="tech"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Service Worker</span><span>html2pdf</span><span>Gemini API</span><span>GitHub Actions</span></div>
+        <p class="lbl"><span class="en">Built with</span><span class="bn">প্রযুক্তি</span></p><div class="tech"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Service Worker</span><span>html2pdf</span><span>Gemini API</span><span>GitHub Actions</span></div>
       </div>
     </div>
     <div class="gal">
@@ -299,13 +400,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <!-- VaraHobey -->
   <article class="case reveal" id="varahobey">
     <div class="cinfo">
-      <div>
+      <div class="cmain">
         <div class="tags"><span class="tag live"><span class="dot"></span>Live</span><span class="tag"><span class="en">Marketplace · Own product</span><span class="bn">মার্কেটপ্লেস · নিজস্ব প্রোডাক্ট</span></span></div>
         <div class="ctitle"><img src="assets/varahobey-logo.png" alt="" width="52" height="52"><h3><span class="en">VaraHobey — Rental Marketplace</span><span class="bn">ভাড়া হবে — অনলাইন ভাড়ার মার্কেটপ্লেস</span></h3></div>
         <p class="d"><span class="en">A broker-free rental platform for Bangladesh — flats, rooms, shops, offices, vehicles, land and equipment. Renters contact owners directly; owners list for free.</span><span class="bn">দালাল ছাড়া ভাড়ার প্ল্যাটফর্ম — বাসা, রুম, দোকান, অফিস, গাড়ি, জমি ও যন্ত্রপাতি। ভাড়াটিয়া সরাসরি মালিকের সাথে যোগাযোগ করেন; মালিক বিনামূল্যে বিজ্ঞাপন দেন।</span></p>
+        <div class="mstats"><div><b>40+</b><span><span class="en">rental categories</span><span class="bn">ভাড়ার ক্যাটাগরি</span></span></div><div><b>2</b><span><span class="en">languages: Bangla & English</span><span class="bn">ভাষা: বাংলা ও ইংরেজি</span></span></div><div><b>0 ৳</b><span><span class="en">to list a property</span><span class="bn">বিজ্ঞাপন দিতে খরচ</span></span></div></div>
         <div class="acts"><a class="btn pri" href="https://varahobey.com" target="_blank" rel="noopener"><span class="en">Visit varahobey.com</span><span class="bn">varahobey.com দেখুন</span><svg><use href="#arr"/></svg></a></div>
       </div>
-      <div>
+      <div class="panel">
+        <p class="lbl"><span class="en">Key features</span><span class="bn">মূল ফিচার</span></p>
         <ul class="facts">
           <li><span class="en">40+ rental categories with area pages down to neighbourhood level</span><span class="bn">৪০+ ক্যাটাগরি, এলাকা অনুযায়ী আলাদা পেজ — মহল্লা পর্যন্ত</span></li>
           <li><span class="en">Search by area, budget and rooms; saved listings and match alerts</span><span class="bn">এলাকা, বাজেট ও রুম দিয়ে খোঁজ; পছন্দের তালিকা ও অ্যালার্ট</span></li>
@@ -313,7 +416,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
           <li><span class="en">Agent program for local shops, with dashboard and printed receipts</span><span class="bn">লোকাল দোকানের জন্য এজেন্ট প্রোগ্রাম, ড্যাশবোর্ড ও রসিদ</span></li>
           <li><span class="en">SEO-friendly pages, Bangla/English, light/dark theme</span><span class="bn">সার্চ-বান্ধব পেজ, বাংলা/ইংরেজি, লাইট/ডার্ক থিম</span></li>
         </ul>
-        <div class="tech"><span>Next.js</span><span>Node.js</span><span>Express</span><span>MongoDB</span><span>SEO</span><span>Role-based dashboards</span></div>
+        <p class="lbl"><span class="en">Built with</span><span class="bn">প্রযুক্তি</span></p><div class="tech"><span>Next.js</span><span>Node.js</span><span>Express</span><span>MongoDB</span><span>SEO</span><span>Role-based dashboards</span></div>
       </div>
     </div>
     <div class="gal" data-g="vh"></div>
@@ -322,13 +425,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <!-- Castle Tower -->
   <article class="case reveal" id="castletower">
     <div class="cinfo">
-      <div>
+      <div class="cmain">
         <div class="tags"><span class="tag live"><span class="dot"></span>Live</span><span class="tag"><span class="en">Client project · Finance</span><span class="bn">ক্লায়েন্ট প্রজেক্ট · হিসাব</span></span></div>
         <div class="ctitle"><svg viewBox="0 0 52 52"><rect width="52" height="52" rx="14" fill="#13254a"/><path d="M26 9 39 13.5v10c0 9-5.6 14.4-13 16.5-7.4-2.1-13-7.5-13-16.5v-10Z" fill="none" stroke="#d6b25e" stroke-width="2"/><path d="M20 22h12v10H20zM23 22v-4h6v4" fill="none" stroke="#d6b25e" stroke-width="2"/></svg><h3><span class="en">Castle Tower — Members &amp; Finance Platform</span><span class="bn">ক্যাসেল টাওয়ার — সদস্য ও হিসাব ব্যবস্থাপনা</span></h3></div>
         <p class="d"><span class="en">A property investment group tracked share instalments, dues and project profits by hand. I built them a private platform: every member sees their own account, and the admin runs everything — dues, capital, transfers, votes — in one place.</span><span class="bn">একটি প্রপার্টি ইনভেস্টমেন্ট গ্রুপ শেয়ারের কিস্তি, বকেয়া আর প্রজেক্টের লাভ হাতে হিসাব করত। আমি তাদের জন্য প্রাইভেট প্ল্যাটফর্ম বানিয়েছি: প্রত্যেক সদস্য নিজের হিসাব দেখেন, আর অ্যাডমিন বকেয়া, মূলধন, শেয়ার হস্তান্তর, ভোট — সব এক জায়গায় পরিচালনা করেন।</span></p>
+        <div class="mstats"><div><b>3</b><span><span class="en">roles: admin, sub-admin, member</span><span class="bn">রোল: অ্যাডমিন, সাব-অ্যাডমিন, সদস্য</span></span></div><div><b>PDF</b><span><span class="en">vouchers & print</span><span class="bn">ভাউচার ও প্রিন্ট</span></span></div><div><b>PWA</b><span><span class="en">installs on phones</span><span class="bn">ফোনে ইনস্টল হয়</span></span></div></div>
         <div class="acts"><a class="btn pri" href="https://castletower.info" target="_blank" rel="noopener"><span class="en">Visit castletower.info</span><span class="bn">castletower.info দেখুন</span><svg><use href="#arr"/></svg></a></div>
       </div>
-      <div>
+      <div class="panel">
+        <p class="lbl"><span class="en">Key features</span><span class="bn">মূল ফিচার</span></p>
         <ul class="facts">
           <li><span class="en">Per-share monthly instalments with automatic dues and due dates</span><span class="bn">শেয়ারভিত্তিক মাসিক কিস্তি, স্বয়ংক্রিয় বকেয়া ও শেষ তারিখ</span></li>
           <li><span class="en">Live capital statement: purchases, sales, income and expenses</span><span class="bn">লাইভ মূলধন বিবরণী: ক্রয়, বিক্রয়, আয় ও ব্যয়</span></li>
@@ -336,7 +441,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
           <li><span class="en">Share transfers, notices and member voting with live results</span><span class="bn">শেয়ার হস্তান্তর, নোটিশ ও লাইভ ফলাফলসহ ভোটিং</span></li>
           <li><span class="en">Admin and view-only sub-admin roles; installable on phones</span><span class="bn">অ্যাডমিন ও শুধু-দেখার সাব-অ্যাডমিন; ফোনে ইনস্টলযোগ্য</span></li>
         </ul>
-        <div class="tech"><span>Next.js 15</span><span>TypeScript</span><span>MongoDB Atlas</span><span>Server Actions</span><span>Vercel</span><span>PWA</span></div>
+        <p class="lbl"><span class="en">Built with</span><span class="bn">প্রযুক্তি</span></p><div class="tech"><span>Next.js 15</span><span>TypeScript</span><span>MongoDB Atlas</span><span>Server Actions</span><span>Vercel</span><span>PWA</span></div>
       </div>
     </div>
     <div class="gal" data-g="ct"></div>
@@ -345,12 +450,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <!-- Niyontrok -->
   <article class="case reveal" id="niyontrok">
     <div class="cinfo">
-      <div>
+      <div class="cmain">
         <div class="tags"><span class="tag dev"><span class="en">In development</span><span class="bn">নির্মাণাধীন</span></span><span class="tag"><span class="en">SaaS · Education</span><span class="bn">SaaS · শিক্ষা</span></span></div>
         <div class="ctitle"><img src="assets/niyontrok-crest.svg" alt="" width="52" height="52" style="border-radius:0"><h3><span class="en">Niyontrok — School &amp; Madrasa Management</span><span class="bn">নিয়ন্ত্রক — স্কুল ও মাদরাসা ম্যানেজমেন্ট</span></h3></div>
         <p class="d"><span class="en">One platform many institutions can use, each with its own website and data. The admission module is the first to come alive: online applications, a drag-and-build admission form, head-teacher approvals and a printable application copy.</span><span class="bn">একটি প্ল্যাটফর্ম যা অনেক প্রতিষ্ঠান ব্যবহার করতে পারবে — প্রত্যেকের আলাদা ওয়েবসাইট ও ডেটা। প্রথম প্রস্তুত হয়েছে ভর্তি মডিউল: অনলাইন আবেদন, নিজের মতো সাজানো যায় এমন ভর্তি ফরম, প্রধান শিক্ষকের অনুমোদন আর প্রিন্টযোগ্য আবেদনের কপি।</span></p>
+        <div class="mstats"><div><b>4</b><span><span class="en">education systems</span><span class="bn">শিক্ষাধারা</span></span></div><div><b>Multi</b><span><span class="en">tenant: many institutions</span><span class="bn">প্রতিষ্ঠান, এক প্ল্যাটফর্মে</span></span></div><div><b>A4</b><span><span class="en">printable application</span><span class="bn">প্রিন্টযোগ্য আবেদন</span></span></div></div>
       </div>
-      <div>
+      <div class="panel">
+        <p class="lbl"><span class="en">Key features</span><span class="bn">মূল ফিচার</span></p>
         <ul class="facts">
           <li><span class="en">Multi-tenant: each school or madrasa gets its own public website</span><span class="bn">মাল্টি-টেন্যান্ট: প্রতিটি স্কুল/মাদরাসার নিজস্ব পাবলিক ওয়েবসাইট</span></li>
           <li><span class="en">Form builder for school, Alia, Qawmi and Hifz systems</span><span class="bn">স্কুল, আলিয়া, কওমী ও হিফজ — সব ধারার জন্য ফরম বিল্ডার</span></li>
@@ -358,18 +465,24 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
           <li><span class="en">Fees, waivers and receipts with a full audit trail</span><span class="bn">ফি, মওকুফ ও রসিদ — কে, কখন, কেন সব রেকর্ডসহ</span></li>
           <li><span class="en">A4 application copy as PDF, matching the paper form</span><span class="bn">কাগজের ফরমের মতোই A4 আবেদনের কপি, পিডিএফে</span></li>
         </ul>
-        <div class="tech"><span>Next.js 16</span><span>Express 5</span><span>MongoDB</span><span>Mongoose</span><span>Tailwind CSS 4</span><span>Multi-tenant SaaS</span></div>
+        <p class="lbl"><span class="en">Built with</span><span class="bn">প্রযুক্তি</span></p><div class="tech"><span>Next.js 16</span><span>Express 5</span><span>MongoDB</span><span>Mongoose</span><span>Tailwind CSS 4</span><span>Multi-tenant SaaS</span></div>
       </div>
     </div>
     <div class="gal" data-g="nt"></div>
   </article>
 
-  <article class="case reveal" style="padding:clamp(22px,3.4vw,36px)">
-    <div class="tags"><span class="tag dev"><span class="en">In development</span><span class="bn">নির্মাণাধীন</span></span></div>
-    <h3>AI Automotive Expert</h3>
-    <p class="d" style="max-width:70ch"><span class="en">An AI assistant that answers vehicle repair questions from real technical manuals and parts catalogues — including scanned PDFs read with OCR, in English and Bangla.</span><span class="bn">গাড়ির টেকনিক্যাল ম্যানুয়াল ও পার্টস ক্যাটালগ থেকে মেরামতের প্রশ্নের উত্তর দেয় এমন এআই সহায়ক — স্ক্যান করা পিডিএফও OCR দিয়ে পড়ে, বাংলা ও ইংরেজিতে।</span></p>
-    <div class="tech"><span>Next.js</span><span>TypeScript</span><span>MongoDB</span><span>Tesseract OCR</span><span>Gemini</span></div>
-    <div class="acts"><a class="btn sec" href="https://github.com/Anamul-h444/ai-automotive-expert" target="_blank" rel="noopener"><svg><use href="#gh"/></svg><span class="en">Source code</span><span class="bn">সোর্স কোড</span></a></div>
+  <article class="case mini reveal">
+    <div class="cinfo">
+      <div class="cmain">
+        <div class="tags"><span class="tag dev"><span class="en">In development</span><span class="bn">নির্মাণাধীন</span></span><span class="tag"><span class="en">AI · Automotive</span><span class="bn">এআই · অটোমোটিভ</span></span></div>
+        <div class="ctitle"><svg viewBox="0 0 52 52"><rect width="52" height="52" rx="14" fill="#1d2430"/><circle cx="26" cy="26" r="6" fill="none" stroke="#e3b95b" stroke-width="2.4"/><path d="M26 12v5M26 35v5M12 26h5M35 26h5M16 16l3.5 3.5M32.5 32.5 36 36M16 36l3.5-3.5M32.5 19.5 36 16" stroke="#e3b95b" stroke-width="2.4" stroke-linecap="round"/></svg><h3>AI Automotive Expert</h3></div>
+        <p class="d"><span class="en">An AI assistant that answers vehicle repair questions from real technical manuals and parts catalogues — including scanned PDFs read with OCR, in English and Bangla.</span><span class="bn">গাড়ির টেকনিক্যাল ম্যানুয়াল ও পার্টস ক্যাটালগ থেকে মেরামতের প্রশ্নের উত্তর দেয় এমন এআই সহায়ক — স্ক্যান করা পিডিএফও OCR দিয়ে পড়ে, বাংলা ও ইংরেজিতে।</span></p>
+        <div class="acts"><a class="btn sec" href="https://github.com/Anamul-h444/ai-automotive-expert" target="_blank" rel="noopener"><svg><use href="#gh"/></svg><span class="en">Source code</span><span class="bn">সোর্স কোড</span></a></div>
+      </div>
+      <div class="panel">
+        <p class="lbl"><span class="en">Built with</span><span class="bn">প্রযুক্তি</span></p><div class="tech"><span>Next.js</span><span>TypeScript</span><span>MongoDB</span><span>Tesseract OCR</span><span>Gemini</span></div>
+      </div>
+    </div>
   </article>
 </div></section>
 
@@ -394,35 +507,42 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <section class="band" id="docs"><div class="wrap">
   <div class="head reveal"><div><p class="kick"><span class="en">Documents &amp; PDFs</span><span class="bn">ডকুমেন্ট ও পিডিএফ</span></p><h2><span class="en">Print-ready output, not just screens</span><span class="bn">শুধু স্ক্রিন নয় — প্রিন্টের জন্য প্রস্তুত ডকুমেন্ট</span></h2></div>
-  <p class="mute" style="max-width:44ch"><span class="en">Offices still run on paper. My apps produce clean A4 reports, forms and vouchers in Bangla that are ready to print or share.</span><span class="bn">অফিসের কাজ এখনো কাগজে চলে। তাই আমার অ্যাপ বাংলায় পরিষ্কার A4 রিপোর্ট, ফরম ও ভাউচার তৈরি করে — প্রিন্ট বা শেয়ারের জন্য প্রস্তুত।</span></p></div>
+  <p class="intro"><span class="en">Offices still run on paper. My apps produce clean A4 reports, forms and vouchers in Bangla that are ready to print or share.</span><span class="bn">অফিসের কাজ এখনো কাগজে চলে। তাই আমার অ্যাপ বাংলায় পরিষ্কার A4 রিপোর্ট, ফরম ও ভাউচার তৈরি করে — প্রিন্ট বা শেয়ারের জন্য প্রস্তুত।</span></p></div>
   <div class="docs">
     <div class="doc reveal">
-      <div class="paper stack" data-open="jsi-pdf-1"><img src="assets/shots/jsi-pdf-4.webp" alt="" loading="lazy"><img src="assets/shots/jsi-pdf-2.webp" alt="" loading="lazy"><img src="assets/shots/jsi-pdf-1.webp" alt="JSI full salary and pension PDF report, first page" loading="lazy"></div>
-      <h3><span class="en">Salary &amp; pension report (6 pages)</span><span class="bn">বেতন ও পেনশনের সম্পূর্ণ রিপোর্ট (৬ পৃষ্ঠা)</span></h3>
+      <div class="prev"><div class="paper stack" data-open="jsi-pdf-1"><img src="assets/shots/jsi-pdf-4.webp" alt="" loading="lazy"><img src="assets/shots/jsi-pdf-2.webp" alt="" loading="lazy"><img src="assets/shots/jsi-pdf-1.webp" alt="JSI full salary and pension PDF report, first page" loading="lazy"></div></div>
+      <div class="dbody">
+      <h4><span class="en">Salary &amp; pension report (6 pages)</span><span class="bn">বেতন ও পেনশনের সম্পূর্ণ রিপোর্ট (৬ পৃষ্ঠা)</span></h4>
       <p><span class="en">Generated on the user's phone: tables for every phase, formulas, arrears month by month.</span><span class="bn">ব্যবহারকারীর ফোনেই তৈরি: প্রতিটি ধাপের টেবিল, সূত্র ও মাসভিত্তিক বকেয়া।</span></p>
-      <div class="acts"><a class="btn sec" href="assets/samples/jsi-2026-sample-report.pdf" target="_blank" rel="noopener"><svg><use href="#dl"/></svg><span class="en">Open sample PDF</span><span class="bn">নমুনা পিডিএফ খুলুন</span></a></div>
+      <div class="acts"><a class="btn sec" href="assets/samples/jsi-2026-sample-report.pdf" target="_blank" rel="noopener"><svg><use href="#dl"/></svg><span class="en">Open sample PDF</span><span class="bn">নমুনা পিডিএফ খুলুন</span></a></div></div>
     </div>
     <div class="doc reveal">
-      <div class="paper" data-open="nt-form-full"><img src="assets/shots/nt-form-full.webp" alt="Niyontrok filled admission form, A4" loading="lazy"></div>
-      <h3><span class="en">Admission application form</span><span class="bn">ভর্তির আবেদন ফরম</span></h3>
+      <div class="prev"><div class="paper" data-open="nt-form-full"><img src="assets/shots/nt-form-full.webp" alt="Niyontrok filled admission form, A4" loading="lazy"></div></div>
+      <div class="dbody">
+      <h4><span class="en">Admission application form</span><span class="bn">ভর্তির আবেদন ফরম</span></h4>
       <p><span class="en">Niyontrok renders each school's own form as an A4 copy — digit boxes, checkboxes, declarations and office section.</span><span class="bn">নিয়ন্ত্রক প্রতিটি প্রতিষ্ঠানের নিজের ফরম A4 কপিতে সাজায় — ঘরে ঘরে সংখ্যা, টিক চিহ্ন, অঙ্গীকারনামা ও অফিসের অংশ।</span></p>
+      <div class="acts"><button type="button" class="btn sec" data-open="nt-form-full"><span class="en">View full form</span><span class="bn">পুরো ফরম দেখুন</span></button></div></div>
     </div>
     <div class="doc reveal">
-      <div class="paper" data-open="ct-voucher-card" style="background:radial-gradient(circle at 50% 40%,#1b2740,#0d121b);display:grid;place-items:center;padding:8%"><img src="assets/shots/ct-voucher-card.webp" alt="Castle Tower payment voucher" loading="lazy" style="height:auto;object-fit:contain;border-radius:8px;box-shadow:0 20px 40px -15px #000"></div>
-      <h3><span class="en">Payment voucher</span><span class="bn">পেমেন্ট ভাউচার</span></h3>
+      <div class="prev"><div class="paper card-v" data-open="ct-voucher-card"><img src="assets/shots/ct-voucher-card.webp" alt="Castle Tower payment voucher" loading="lazy"></div></div>
+      <div class="dbody">
+      <h4><span class="en">Payment voucher</span><span class="bn">পেমেন্ট ভাউচার</span></h4>
       <p><span class="en">Every payment gets a numbered voucher members can download as PDF or print.</span><span class="bn">প্রতিটি পেমেন্টে নম্বরসহ ভাউচার — সদস্য পিডিএফ ডাউনলোড বা প্রিন্ট করতে পারেন।</span></p>
+      <div class="acts"><button type="button" class="btn sec" data-open="ct-voucher-card"><span class="en">View voucher</span><span class="bn">ভাউচার দেখুন</span></button></div></div>
     </div>
   </div>
-  <p class="note" style="margin-top:18px"><span class="en">All names and figures in screenshots are sample data.</span><span class="bn">স্ক্রিনশটের সব নাম ও অঙ্ক নমুনা তথ্য।</span></p>
+  <p class="note docnote"><span class="en">All names and figures in screenshots are sample data.</span><span class="bn">স্ক্রিনশটের সব নাম ও অঙ্ক নমুনা তথ্য।</span></p>
 </div></section>
 
 <section class="band alt" id="services"><div class="wrap">
-  <div class="head reveal"><div><p class="kick"><span class="en">Services</span><span class="bn">সেবাসমূহ</span></p><h2><span class="en">How I can help your business</span><span class="bn">আপনার ব্যবসায় যেভাবে সাহায্য করতে পারি</span></h2></div></div>
+  <div class="head reveal"><div><p class="kick"><span class="en">Services</span><span class="bn">সেবাসমূহ</span></p><h2><span class="en">How I can help your business</span><span class="bn">আপনার ব্যবসায় যেভাবে সাহায্য করতে পারি</span></h2></div>
+  <p class="intro"><span class="en">From a one-page website to a full management system — fixed scope, clear price, delivered in stages.</span><span class="bn">এক পাতার ওয়েবসাইট থেকে পূর্ণ ম্যানেজমেন্ট সিস্টেম — নির্দিষ্ট কাজ, স্পষ্ট খরচ, ধাপে ধাপে ডেলিভারি।</span></p></div>
   <div class="svc" id="svc"></div>
 </div></section>
 
 <section class="band" id="process"><div class="wrap">
-  <div class="head reveal"><div><p class="kick"><span class="en">Process</span><span class="bn">কাজের ধাপ</span></p><h2><span class="en">Clear steps, no surprises</span><span class="bn">পরিষ্কার ধাপ, কোনো লুকোচুরি নেই</span></h2></div></div>
+  <div class="head reveal"><div><p class="kick"><span class="en">Process</span><span class="bn">কাজের ধাপ</span></p><h2><span class="en">Clear steps, no surprises</span><span class="bn">পরিষ্কার ধাপ, কোনো লুকোচুরি নেই</span></h2></div>
+  <p class="intro"><span class="en">You always know what is being built, what it costs and when you will see it.</span><span class="bn">কী তৈরি হচ্ছে, খরচ কত আর কবে দেখতে পাবেন — সবসময় আপনার জানা থাকবে।</span></p></div>
   <div class="steps" id="steps"></div>
 </div></section>
 
@@ -512,6 +632,10 @@ document.querySelectorAll('.gal[data-g]').forEach(box=>{
 document.querySelectorAll('[data-open]').forEach(el=>el.addEventListener('click',()=>{const it=EXTRA[el.dataset.open];openLB([it],0)}));
 document.querySelectorAll('[data-scroll]').forEach(b=>b.addEventListener('click',()=>{const r=document.getElementById(b.dataset.scroll);r.scrollBy({left:+b.dataset.d*r.clientWidth*.8,behavior:'smooth'})}));
 
+/* mobile menu */
+const mb=document.getElementById('menuBtn'),lk=document.getElementById('links');
+mb.addEventListener('click',()=>{const o=lk.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
+lk.addEventListener('click',e=>{if(e.target.closest('a')){lk.classList.remove('open');mb.setAttribute('aria-expanded','false')}});
 /* lightbox */
 const lb=document.getElementById('lb'),lbi=document.getElementById('lbi'),lbc=document.getElementById('lbc');let L=[],li=0,last=null;
 function render(){const it=L[li];lbi.src=S+it[0]+'.webp';lbi.alt=it[2];lbc.innerHTML=cap(it)+' <small>'+(li+1)+' / '+L.length+'</small>';
@@ -533,16 +657,16 @@ const SV=[['web','Business websites & landing pages','ব্যবসার ও�
 ['doc','Calculators, forms & PDF reports','ক্যালকুলেটর, ফরম ও পিডিএফ রিপোর্ট','Complex rules turned into simple tools, with print-ready Bangla PDFs.','জটিল নিয়ম থেকে সহজ টুল, প্রিন্টের জন্য প্রস্তুত বাংলা পিডিএফসহ।'],
 ['ai','AI features','এআই ফিচার','Chat assistants and smart search that answer from your own documents and data.','আপনার নিজস্ব ডকুমেন্ট ও ডেটা থেকে উত্তর দেয় এমন চ্যাট সহায়ক ও স্মার্ট সার্চ।'],
 ['up','Launch, domain & support','লঞ্চ, ডোমেইন ও সাপোর্ট','Hosting, custom domain, deployment and updates after launch, so your product keeps running.','হোস্টিং, ডোমেইন, ডিপ্লয় ও লঞ্চের পরের আপডেট — যাতে আপনার প্রোডাক্ট সবসময় চালু থাকে।']];
-document.getElementById('svc').innerHTML=SV.map(s=>'<div class="s reveal">'+svg(s[0])+'<h3>'+T(s[1],s[2])+'</h3><p>'+T(s[3],s[4])+'</p></div>').join('');
+document.getElementById('svc').innerHTML=SV.map(s=>'<div class="s reveal">'+svg(s[0])+'<h4>'+T(s[1],s[2])+'</h4><p>'+T(s[3],s[4])+'</p></div>').join('');
 const P=[['Discuss','আলোচনা','We talk through your goals, users and budget on WhatsApp or a call.','হোয়াটসঅ্যাপ বা কলে আপনার লক্ষ্য, ব্যবহারকারী ও বাজেট নিয়ে কথা বলি।'],
 ['Plan & design','পরিকল্পনা ও ডিজাইন','You get a written feature plan with mobile and desktop screen designs to approve.','মোবাইল ও ডেস্কটপ স্ক্রিন ডিজাইনসহ লিখিত ফিচার প্ল্যান পাবেন, অনুমোদনের জন্য।'],
 ['Build & review','তৈরি ও যাচাই','I build in stages and share a live demo link so you can test as it grows.','ধাপে ধাপে বানাই আর লাইভ ডেমো লিংক দিই, যাতে আপনি চলতে চলতেই যাচাই করতে পারেন।'],
 ['Launch & support','লঞ্চ ও সাপোর্ট','Deployment on your domain, a walkthrough for your team, and help after launch.','আপনার ডোমেইনে লঞ্চ, টিমকে ব্যবহার শেখানো, আর লঞ্চের পরেও সহায়তা।']];
-document.getElementById('steps').innerHTML=P.map(p=>'<div class="st reveal"><i></i><h3>'+T(p[0],p[1])+'</h3><p>'+T(p[2],p[3])+'</p></div>').join('');
+document.getElementById('steps').innerHTML=P.map((p,i)=>'<div class="st reveal"><i>'+(i+1)+'</i><h4>'+T(p[0],p[1])+'</h4><p>'+T(p[2],p[3])+'</p></div>').join('');
 const W=[['Proof, not promises','প্রতিশ্রুতি নয়, প্রমাণ','Live sites you can open and test now.','এখনই খুলে দেখার মতো লাইভ সাইট।'],['Mobile-first','মোবাইল-ফার্স্ট','Built for the phones your customers use.','আপনার গ্রাহকের ফোনের জন্যই তৈরি।'],['Direct contact','সরাসরি যোগাযোগ','Talk to the engineer who builds it.','যিনি বানাচ্ছেন তার সাথেই কথা।']];
 document.getElementById('why').innerHTML=W.map(w=>'<div><svg><use href="#ok"/></svg><b>'+T(w[0],w[1])+'</b><span>'+T(w[2],w[3])+'</span></div>').join('');
 const K=[['Frontend','ফ্রন্টএন্ড',['Next.js','React','TypeScript','JavaScript','Tailwind CSS','Redux Toolkit']],['Backend','ব্যাকএন্ড',['Node.js','Express.js','REST APIs','Server Actions','NextAuth']],['Database','ডেটাবেস',['MongoDB','Mongoose','MongoDB Atlas']],['Delivery','ডেলিভারি',['Git & GitHub','GitHub Actions','Vercel','PWA','PDF','Gemini API','OCR']]];
-document.getElementById('skills').innerHTML=K.map(k=>'<div class="sk"><h4>'+T(k[0],k[1])+'</h4>'+k[2].map(x=>'<span>'+x+'</span>').join('')+'</div>').join('');
+document.getElementById('skills').innerHTML=K.map(k=>'<div class="sk"><h4>'+T(k[0],k[1])+'</h4><div>'+k[2].map(x=>'<span>'+x+'</span>').join('')+'</div></div>').join('');
 
 /* contact form -> WhatsApp */
 const types=[['Website','ওয়েবসাইট'],['Web app / software','ওয়েব অ্যাপ / সফটওয়্যার'],['Management system','ম্যানেজমেন্ট সিস্টেম'],['Calculator / PDF reports','ক্যালকুলেটর / পিডিএফ রিপোর্ট'],['AI feature','এআই ফিচার'],['Fix or update my site','সাইট ঠিক/আপডেট'],['Other','অন্যান্য']];
